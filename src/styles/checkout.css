@@ -61,7 +61,7 @@
 
 .checkout {
   display: grid;
-  grid-template-columns: 5fr 1.25fr;
+  grid-template-columns: minmax(0, 3fr) minmax(380px, 2fr);
   gap: 24px;
   align-items: start;
 }
@@ -270,9 +270,6 @@
 }
 
 .checkout__next {
-  text-transform: lowercase;
-  font-style: italic;
-  font-weight: 500;
   height: 52px;
   padding: 0 28px;
 }

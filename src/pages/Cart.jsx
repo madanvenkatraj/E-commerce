@@ -83,7 +83,7 @@ export default function Cart() {
           <h1 className="page-title">Your cart</h1>
           <p className="page-sub">{totals.count} {totals.count === 1 ? 'item' : 'items'}, delivering to Bengaluru 560087</p>
         </div>
-        <Link to="/wishlist" className="btn btn--ghost btn--sm">
+        <Link to="/products" className="btn btn--ghost btn--sm">
           <Icon name="arrowLeft" size={16} /> Continue shopping
         </Link>
       </div>
@@ -107,7 +107,7 @@ export default function Cart() {
                 </div>
               </div>
               <div className="stepper stepper--sm" aria-label={`Quantity for ${line.product.name}`}>
-                <button type="button" onClick={() => setQty(i, line.qty - 1)} aria-label="Decrease quantity">
+                <button type="button" onClick={() => setQty(i, Math.max(1, line.qty - 1))} disabled={line.qty <= 1} aria-label="Decrease quantity">
                   <Icon name="minus" size={14} />
                 </button>
                 <span>{line.qty}</span>
@@ -162,7 +162,6 @@ export default function Cart() {
         onClose={() => setConfirmIndex(null)}
         title="Remove this item?"
         size="sm"
-        className="cart-remove-overlay"
         footer={
           <>
             <button type="button" className="btn btn--ghost" onClick={() => setConfirmIndex(null)}>Keep it</button>

@@ -861,8 +861,6 @@ select.input {
 .rail__link--deals {
   color: var(--rani);
   font-weight: 650;
-  position: relative;
-  top: 5px;
 }
 
 .rail__link--deals.active {
@@ -882,18 +880,40 @@ select.input {
   display: none;
 }
 
-@media (min-width: 768px) {
-  .mobile-drawer.open {
-    display: block;
-    border-top: 1px solid var(--line);
-    padding: 12px 0;
-  }
+.mobile-drawer.open {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
 
-  .mobile-drawer nav {
-    display: grid;
-    gap: 4px;
-    padding: 0 16px;
-  }
+.mobile-drawer nav {
+  display: grid;
+  gap: 4px;
+  padding: 0 16px;
+}
+
+.mobile-drawer nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mobile-drawer nav a:hover {
+  background: var(--mist);
+  text-decoration: none;
 }
 
 @media (min-width: 768px) and (max-width: 1180px) {
@@ -1402,19 +1422,20 @@ select.input {
 .footer-bottom__inner {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   min-height: 30px;
 }
 
-.footer-pay {
-  position: absolute;
-  left: 30%;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex !important;
-  gap: 8px !important;
+.site-footer .footer-pay {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
 }
 
 .footer-pay li {
@@ -1522,8 +1543,10 @@ select.input {
   }
 
   .rail__inner {
-    flex-wrap: wrap;
-    overflow: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
     padding: 6px 16px;
   }
 
@@ -1553,19 +1576,26 @@ select.input {
   }
 
   .footer-grid {
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
     font-size: 13px;
+  }
+
+  .footer-grid > * {
+    min-width: 0;
+  }
+
+  .footer-grid > .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer ul a {
+    overflow-wrap: anywhere;
   }
 
   .footer-bottom__inner {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .footer-pay {
-    left: 22%;
-    right: 0;
-    flex-wrap: wrap;
   }
 
   .tabbar {

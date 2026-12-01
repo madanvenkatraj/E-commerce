@@ -37,9 +37,8 @@
 }
 
 .cart-line__info {
-  flex: 0 1 auto;
+  flex: 1 1 0;
   min-width: 0;
-  max-width: 340px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -85,7 +84,7 @@
 }
 
 .cart-line .stepper {
-  align-self: flex-end;
+  align-self: center;
 }
 
 .cart-line__price {
@@ -93,6 +92,9 @@
   flex-direction: column;
   align-items: flex-end;
   flex-shrink: 0;
+  width: 128px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .cart-line__price strong {
@@ -114,7 +116,8 @@
 }
 
 .summary__title {
-  font-size: 11px;
+  font-size: 20px;
+  line-height: 1.25;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -149,11 +152,15 @@
 .coupon__row {
   display: flex;
   gap: 8px;
-  width: calc(100% + 44px);
+  width: 100%;
+  min-width: 0;
 }
 
 .coupon__row .input {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .coupon .field__error {
@@ -215,10 +222,6 @@
   font-size: 13px;
 }
 
-.cart-remove-overlay {
-  place-items: start;
-}
-
 .remove-preview {
   display: flex;
   gap: 14px;
@@ -273,10 +276,11 @@
 
   .cart-line__price {
     grid-area: price;
-    align-items: flex-start;
     flex-direction: row;
     gap: 8px;
     align-items: baseline;
+    width: auto;
+    text-align: left;
   }
 
   .cart-line .stepper {
@@ -284,7 +288,4 @@
     justify-self: start;
   }
 
-  .coupon__row {
-    width: calc(100% + 30px);
-  }
 }

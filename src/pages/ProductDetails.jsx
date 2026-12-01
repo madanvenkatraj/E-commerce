@@ -186,7 +186,7 @@ export default function ProductDetails() {
 
   return (
     <div className="container page pd">
-      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: cat?.name || 'Products', to: '/' }, { label: product.name }]} />
+      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: cat?.name || 'Products', to: `/products?category=${encodeURIComponent(product.category)}` }, { label: product.name }]} />
 
       <div className="pd__grid">
         <div className="gallery">
@@ -359,7 +359,7 @@ export default function ProductDetails() {
         <section className="section">
           <div className="section-head">
             <h2>More in {cat?.name}</h2>
-            <Link to={`/products?category=${product.category}`}>View all</Link>
+            <Link to={`/products?category=${encodeURIComponent(product.category)}`}>View all</Link>
           </div>
           <div className="product-grid">
             {related.map((p) => (
@@ -374,7 +374,7 @@ export default function ProductDetails() {
           <div className="modal modal--lg" role="dialog" aria-modal="true" aria-label="Size guide">
             <div className="modal__head">
               <h2 className="modal__title">Size guide</h2>
-              <button type="button" className="icon-btn" onClick={() => setGuideOpen(guideOpen)} aria-label="Close size guide">
+              <button type="button" className="icon-btn" onClick={() => setGuideOpen(false)} aria-label="Close size guide">
                 <Icon name="close" />
               </button>
             </div>

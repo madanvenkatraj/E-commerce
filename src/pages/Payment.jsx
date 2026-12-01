@@ -166,7 +166,7 @@ export default function Payment() {
                 </div>
                 <div className={`field ${errors.name ? 'field--invalid' : ''}`}>
                   <label htmlFor="cc-name">Name on card</label>
-                  <input id="cc-name" className="input" autoComplete="cc-name" placeholder="1234 5678 9012 3456" value={card.name} onChange={setC('name')} />
+                  <input id="cc-name" className="input" autoComplete="cc-name" placeholder="Name as printed on the card" value={card.name} onChange={setC('name')} />
                   {err('name')}
                 </div>
                 <div className="pay-row">

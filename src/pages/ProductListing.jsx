@@ -211,7 +211,11 @@ export default function ProductListing() {
               ))}
             </div>
           ) : results.length === 0 ? (
-            <EmptyState icon="search" title="No products match these filters" text="Try removing a filter or searching for something broader, like “shoes” or “headphones”." actionLabel="See all products" actionTo="/products" />
+            q ? (
+              <EmptyState icon="search" title={`No products found for “${q}”`} text="Check the spelling, or try a broader term like “shoes” or “headphones”." actionLabel="See all products" actionTo="/products" />
+            ) : (
+              <EmptyState icon="search" title="No products match these filters" text="Try removing a filter or searching for something broader, like “shoes” or “headphones”." actionLabel="See all products" actionTo="/products" />
+            )
           ) : (
             <div className="product-grid">
               {pageItems.map((p) => (

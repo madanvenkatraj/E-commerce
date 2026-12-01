@@ -26,11 +26,12 @@ function AccountMenu() {
   useEffect(() => {
     if (!open) return undefined;
     const onDoc = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('mousedown', onDoc);
-    const t = setTimeout(() => setOpen(false), 1200);
+    document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('mousedown', onDoc);
-      clearTimeout(t);
+      document.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -131,7 +132,7 @@ export default function Header() {
               placeholder="Search for headphones, sneakers, serums…"
               aria-label="Search products"
             />
-            <button type="button" className="search__btn">
+            <button type="submit" className="search__btn" aria-label="Search">
               <Icon name="search" size={20} />
             </button>
           </form>

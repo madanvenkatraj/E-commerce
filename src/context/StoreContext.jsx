@@ -65,7 +65,7 @@ export function StoreProvider({ children }) {
     });
   }, [update]);
 
-  const setQty = useCallback((index, qty) => update((s) => ({ cart: s.cart.map((l, i) => (i === index ? { ...l, qty } : l)) })), [update]);
+  const setQty = useCallback((index, qty) => update((s) => ({ cart: s.cart.map((l, i) => (i === index ? { ...l, qty: Math.max(1, Math.min(10, qty)) } : l)) })), [update]);
   const removeLine = useCallback((index) => update((s) => ({ cart: s.cart.filter((_, i) => i !== index) })), [update]);
   const clearCart = useCallback(() => update({ cart: [], coupon: null }), [update]);
 

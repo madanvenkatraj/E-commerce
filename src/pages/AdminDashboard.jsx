@@ -237,7 +237,7 @@ function CustomersTable() {
                   {c.name}
                 </span>
               </td>
-              <td className="customers-table__email">{c.email}</td>
+              <td className="customers-table__email" title={c.email}>{c.email}</td>
               <td>{c.city}</td>
               <td className="num">{c.orders}</td>
               <td className="num">{formatPrice(c.spent)}</td>

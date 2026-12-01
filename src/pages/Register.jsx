@@ -5,7 +5,7 @@ import Modal from '../components/Modal';
 import { Logo } from '../components/Header';
 import { useStore } from '../context/StoreContext';
 import { demoUser } from '../data/seed';
-import { isValidPhone } from '../utils/format';
+import { isValidEmail, isValidPhone } from '../utils/format';
 import { SocialButtons } from './Login';
 import '../styles/auth.css';
 
@@ -30,7 +30,7 @@ export default function Register() {
     e.preventDefault();
     const errs = {};
     if (form.name.trim().length < 2) errs.name = 'Enter your full name';
-    if (!form.email.includes('@')) errs.email = 'Enter an email address like name@example.com';
+    if (!isValidEmail(form.email)) errs.email = 'Enter an email address like name@example.com';
     if (!isValidPhone(form.phone)) errs.phone = 'Enter a 10-digit Indian mobile number';
     if (!rules.every((r) => r.test(form.password))) errs.password = 'Password does not meet all the requirements below';
     if (!form.confirm) errs.confirm = 'Re-enter your password';

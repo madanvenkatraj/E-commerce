@@ -51,8 +51,7 @@ export default function Home() {
   const trending = useMemo(() => products.filter((p) => [101, 201, 401, 106, 305, 601, 204, 502].includes(p.id)), []);
   const recommended = useMemo(() => products.filter((p) => [104, 203, 302, 402, 702, 802, 207, 108].includes(p.id)), []);
 
-  const addDeal = (position) => {
-    const product = deals[position % deals.length];
+  const addDeal = (product) => {
     addToCart(product.id, { size: product.sizes?.[1], color: product.colors?.[0] });
   };
 
@@ -164,7 +163,7 @@ export default function Home() {
                     type="button"
                     className="btn btn--primary btn--sm"
                     onClick={() => {
-                      addDeal(i + 1);
+                      addDeal(p);
                       notify(`Added ${p.brand} deal to your cart`);
                     }}
                   >

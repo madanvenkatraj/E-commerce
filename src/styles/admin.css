@@ -419,7 +419,10 @@
 }
 
 .customers-table__email {
-  overflow: visible;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (max-width: 1023px) {

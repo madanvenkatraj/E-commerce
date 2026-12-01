@@ -117,7 +117,10 @@ export default function Checkout() {
   const [addrId, setAddrId] = useState(defaultAddr ? defaultAddr.id : 'new');
   const [form, setForm] = useState({ ...blank, name: user?.name || '', phone: user?.phone || '' });
   const [errors, setErrors] = useState({});
+  const [addrError, setAddrError] = useState('');
   const [speed, setSpeed] = useState('standard');
+  // speed holds the option id ('standard' | 'express' | 'sameday'), so the two
+  // options that share the 'express' value can each be selected on their own.
   const [date, setDate] = useState(null);
 
   if (cartLines.length === 0) {
@@ -129,6 +132,7 @@ export default function Checkout() {
   }
 
   const fee = speeds.find((s) => s.id === speed)?.fee || 0;
+  const speedValue = speeds.find((s) => s.id === speed)?.value || 'standard';
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const validate = () => {
@@ -136,6 +140,7 @@ export default function Checkout() {
     if (!form.name.trim()) e.name = 'Enter the full name of the person receiving the order';
     if (!isValidPhone(form.phone)) e.phone = 'Enter a 10-digit mobile number';
     if (!isValidPincode(form.pincode)) e.pincode = 'Enter a valid 6-digit pin code';
+    if (!form.city.trim()) e.city = 'Enter the city for this address';
     if (!form.line1.trim()) e.line1 = 'Enter house number and street';
     if (!form.state) e.state = 'Select a state';
     return e;
@@ -144,6 +149,11 @@ export default function Checkout() {
   const submit = (e) => {
     e.preventDefault();
     let address = addresses.find((a) => a.id === addrId);
+    if (addrId !== 'new' && !(address?.city || '').trim()) {
+      setAddrError('The selected address has no city. Edit it in your profile or choose "Deliver to a new address" and enter the city.');
+      return;
+    }
+    setAddrError('');
     if (addrId === 'new') {
       const errs = validate();
       setErrors(errs);
@@ -154,7 +164,7 @@ export default function Checkout() {
       address = { ...form, id: `a${Date.now()}` };
       update((s) => ({ addresses: [...s.addresses, address] }));
     }
-    update({ checkout: { address, speed, deliveryFee: fee, date: date ? date.toISOString() : null } });
+    update({ checkout: { address, speed: speedValue, speedId: speed, deliveryFee: fee, date: date ? date.toISOString() : null } });
     navigate('/payment');
   };
 
@@ -194,6 +204,7 @@ export default function Checkout() {
                 <span><strong>Deliver to a new address</strong></span>
               </label>
             </div>
+            {addrError && <p className="field__error" role="alert"><Icon name="alert" size={14} /> {addrError}</p>}
 
             {addrId === 'new' && (
               <div className="form-grid new-addr">
@@ -231,8 +242,8 @@ export default function Checkout() {
             <h2 className="card__title">Delivery speed</h2>
             <div className="speed-options" role="radiogroup" aria-label="Delivery speed">
               {speeds.map((o) => (
-                <label key={o.id} className={`speed ${speed === o.value ? 'is-active' : ''}`}>
-                  <input type="radio" name="speed" value={o.value} checked={speed === o.value && o.id === o.value} onChange={() => setSpeed(o.value)} />
+                <label key={o.id} className={`speed ${speed === o.id ? 'is-active' : ''}`}>
+                  <input type="radio" name="speed" value={o.id} checked={speed === o.id} onChange={() => setSpeed(o.id)} />
                   <span className="speed__text">
                     <strong>{o.label}</strong>
                     <span className="muted">{o.note}</span>
@@ -251,7 +262,7 @@ export default function Checkout() {
 
           <div className="checkout__actions">
             <Link to="/cart" className="btn btn--ghost"><Icon name="arrowLeft" size={16} /> Back to cart</Link>
-            <button type="submit" className="btn btn--primary checkout__next">continue to payment</button>
+            <button type="submit" className="btn btn--primary checkout__next">Continue to payment</button>
           </div>
         </div>
 
