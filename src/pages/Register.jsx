@@ -5,15 +5,9 @@ import Modal from '../components/Modal';
 import { Logo } from '../components/Header';
 import { useStore } from '../context/StoreContext';
 import { demoUser } from '../data/seed';
-import { isValidEmail, isValidPhone } from '../utils/format';
+import { validateRegistration, passwordRules as rules } from '../utils/validateRegistration';
 import { SocialButtons } from './Login';
 import '../styles/auth.css';
-
-const rules = [
-  { id: 'len', label: 'At least 8 characters', test: (v) => v.length >= 8 },
-  { id: 'num', label: 'One number', test: (v) => /\d/.test(v) },
-  { id: 'let', label: 'One letter', test: (v) => /[a-z]/i.test(v) },
-];
 
 export default function Register() {
   const { login, notify } = useStore();
@@ -28,14 +22,7 @@ export default function Register() {
 
   const submit = (e) => {
     e.preventDefault();
-    const errs = {};
-    if (form.name.trim().length < 2) errs.name = 'Enter your full name';
-    if (!isValidEmail(form.email)) errs.email = 'Enter an email address like name@example.com';
-    if (!isValidPhone(form.phone)) errs.phone = 'Enter a 10-digit Indian mobile number';
-    if (!rules.every((r) => r.test(form.password))) errs.password = 'Password does not meet all the requirements below';
-    if (!form.confirm) errs.confirm = 'Re-enter your password';
-    else if (form.confirm !== form.password) errs.confirm = "Passwords don't match";
-    if (!form.terms) errs.terms = 'Accept the terms to create your account';
+    const errs = validateRegistration(form);
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -77,7 +64,7 @@ export default function Register() {
             <label htmlFor="reg-password">Password</label>
             <div className="input-wrap">
               <input id="reg-password" className="input" type={showPw ? 'text' : 'password'} autoComplete="new-password" placeholder="Create a password" value={form.password} onChange={set('password')} />
-              <button type="button" className="icon-btn input-wrap__btn" onClick={() => setShowConfirm((s) => !s)} aria-label={showPw ? 'Hide password' : 'Show password'}>
+              <button type="button" className="icon-btn input-wrap__btn" onClick={() => setShowPw((s) => !s)} aria-label={showPw ? 'Hide password' : 'Show password'}>
                 <Icon name={showPw ? 'eyeOff' : 'eye'} size={18} />
               </button>
             </div>

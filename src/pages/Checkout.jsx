@@ -5,7 +5,9 @@ import EmptyState from '../components/EmptyState';
 import Icon from '../components/Icon';
 import SmartImage from '../components/SmartImage';
 import { useStore } from '../context/StoreContext';
-import { formatPrice, isValidPhone, isValidPincode } from '../utils/format';
+import { formatPrice } from '../utils/format';
+import { validateAddress } from '../utils/validateAddress';
+import { buildMonthGrid, toLocalDateKey } from '../utils/calendarGrid';
 import { SummaryRows } from './Cart';
 import '../styles/checkout.css';
 
@@ -49,9 +51,7 @@ function DatePicker({ value, onChange }) {
 
   const year = view.getFullYear();
   const month = view.getMonth();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const lead = new Date(year, month, 1).getDay() + 1;
-  const cells = [...Array(lead).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
+  const cells = buildMonthGrid(year, month);
   const minDate = new Date(today);
   minDate.setDate(minDate.getDate() + 1);
   const maxDate = new Date(today);
@@ -135,17 +135,6 @@ export default function Checkout() {
   const speedValue = speeds.find((s) => s.id === speed)?.value || 'standard';
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const validate = () => {
-    const e = {};
-    if (!form.name.trim()) e.name = 'Enter the full name of the person receiving the order';
-    if (!isValidPhone(form.phone)) e.phone = 'Enter a 10-digit mobile number';
-    if (!isValidPincode(form.pincode)) e.pincode = 'Enter a valid 6-digit pin code';
-    if (!form.city.trim()) e.city = 'Enter the city for this address';
-    if (!form.line1.trim()) e.line1 = 'Enter house number and street';
-    if (!form.state) e.state = 'Select a state';
-    return e;
-  };
-
   const submit = (e) => {
     e.preventDefault();
     let address = addresses.find((a) => a.id === addrId);
@@ -155,7 +144,7 @@ export default function Checkout() {
     }
     setAddrError('');
     if (addrId === 'new') {
-      const errs = validate();
+      const errs = validateAddress(form);
       setErrors(errs);
       if (Object.keys(errs).length) {
         document.querySelector('.field--invalid input, .field--invalid select')?.focus();
@@ -164,7 +153,7 @@ export default function Checkout() {
       address = { ...form, id: `a${Date.now()}` };
       update((s) => ({ addresses: [...s.addresses, address] }));
     }
-    update({ checkout: { address, speed: speedValue, speedId: speed, deliveryFee: fee, date: date ? date.toISOString() : null } });
+    update({ checkout: { address, speed: speedValue, speedId: speed, deliveryFee: fee, date: date ? toLocalDateKey(date) : null } });
     navigate('/payment');
   };
 

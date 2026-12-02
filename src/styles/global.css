@@ -749,11 +749,24 @@ select.input {
   text-decoration: none;
 }
 
+.account {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .account .account-btn {
   max-width: 210px;
+  min-width: 0;
+}
+
+.account-btn > .icon {
+  flex-shrink: 0;
 }
 
 .account-btn__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -917,25 +930,33 @@ select.input {
 }
 
 @media (min-width: 768px) and (max-width: 1180px) {
+  /* Keep the header on one flex row: the search shrinks to make room for the
+     account greeting and icons instead of the actions floating over it. */
   .search {
-    flex: 0 0 auto;
-    width: 600px;
-    max-width: calc(100% - 180px);
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 280px;
+    max-width: none;
   }
 
   .header-actions {
-    position: absolute;
-    right: 20px;
-    top: 14px;
+    position: static;
+    flex-shrink: 0;
+  }
+
+  .account-btn__text {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
 /* Toasts */
 .toast-stack {
   position: fixed;
-  top: 92px;
+  top: 170px;
   right: 20px;
-  z-index: 40;
+  z-index: 60;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1647,6 +1668,7 @@ select.input {
   .toast-stack {
     left: 12px;
     right: 12px;
+    top: 16px;
   }
 
   .toast {
