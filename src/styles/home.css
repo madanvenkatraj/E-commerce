@@ -43,11 +43,11 @@
   max-width: 46ch;
 }
 
-.hero__ctas {
+.hero__copy .hero__ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 40px;
   position: relative;
   z-index: 1;
 }
@@ -154,7 +154,7 @@
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 14px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .cat-card {
@@ -203,6 +203,7 @@
   font-weight: 600;
   font-size: 12.5px;
   line-height: 1.35;
+  flex: 1;
 }
 
 /* Deals */

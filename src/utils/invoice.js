@@ -31,5 +31,6 @@ export const downloadInvoice = (o) => {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  // Revoke after the browser has taken the click, so the download is not cancelled.
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 };

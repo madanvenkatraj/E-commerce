@@ -1,0 +1,762 @@
+
+> shopease@1.0.0 test
+> node --import ./tests/jsx-loader.mjs --test "src/**/*.test.js" "src/**/*.test.jsx"
+
+TAP version 13
+# Subtest: Cart remove confirmation dialog
+    # Subtest: opens the confirmation dialog when Remove is clicked
+    ok 1 - opens the confirmation dialog when Remove is clicked
+      ---
+      duration_ms: 89.780576
+      type: 'test'
+      ...
+    # Subtest: the overlay is a viewport-fixed layer that centres the dialog
+    ok 2 - the overlay is a viewport-fixed layer that centres the dialog
+      ---
+      duration_ms: 1.781416
+      type: 'test'
+      ...
+    1..2
+ok 1 - Cart remove confirmation dialog
+  ---
+  duration_ms: 92.334304
+  type: 'suite'
+  ...
+# Subtest: Checkout delivery-date picker
+    # Subtest: clicking a day shows the same day on the trigger with a literal date string
+    ok 1 - clicking a day shows the same day on the trigger with a literal date string
+      ---
+      duration_ms: 84.852357
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: the day picked is saved to checkout.date as a literal YYYY-MM-DD of the clicked day
+    ok 2 - the day picked is saved to checkout.date as a literal YYYY-MM-DD of the clicked day
+      ---
+      duration_ms: 112.121903
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: the value the user picked is the value saved and shown on the Payment page, not a neighbour
+    ok 3 - the value the user picked is the value saved and shown on the Payment page, not a neighbour
+      ---
+      duration_ms: 107.298108
+      type: 'test'
+      ...
+    1..3
+ok 2 - Checkout delivery-date picker
+  ---
+  duration_ms: 305.374182
+  type: 'suite'
+  ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+# Subtest: Checkout delivery-date picker is not shifted in any timezone
+    # Subtest: in America/Los_Angeles the trigger and saved key both name the clicked day
+    ok 1 - in America/Los_Angeles the trigger and saved key both name the clicked day
+      ---
+      duration_ms: 91.204291
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: in UTC the trigger and saved key both name the clicked day
+    ok 2 - in UTC the trigger and saved key both name the clicked day
+      ---
+      duration_ms: 72.386442
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: in Asia/Kolkata the trigger and saved key both name the clicked day
+    ok 3 - in Asia/Kolkata the trigger and saved key both name the clicked day
+      ---
+      duration_ms: 63.260941
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: in Pacific/Kiritimati the trigger and saved key both name the clicked day
+    ok 4 - in Pacific/Kiritimati the trigger and saved key both name the clicked day
+      ---
+      duration_ms: 60.200616
+      type: 'test'
+      ...
+    1..4
+ok 3 - Checkout delivery-date picker is not shifted in any timezone
+  ---
+  duration_ms: 288.315966
+  type: 'suite'
+  ...
+# Subtest: Checkout delivery-date helpers (literal expectations)
+    # Subtest: toLocalDateKey keeps the local calendar day at local midnight
+    ok 1 - toLocalDateKey keeps the local calendar day at local midnight
+      ---
+      duration_ms: 1.069145
+      type: 'test'
+      ...
+    # Subtest: toLocalDateKey zero-pads month and day and handles leap day
+    ok 2 - toLocalDateKey zero-pads month and day and handles leap day
+      ---
+      duration_ms: 0.781977
+      type: 'test'
+      ...
+    # Subtest: buildMonthGrid places March 2026 (starts on a Sunday) with 31 days and no lead cells
+    ok 3 - buildMonthGrid places March 2026 (starts on a Sunday) with 31 days and no lead cells
+      ---
+      duration_ms: 0.653513
+      type: 'test'
+      ...
+    # Subtest: buildMonthGrid pads April 2026 with three leading blanks (April 1 is a Wednesday)
+    ok 4 - buildMonthGrid pads April 2026 with three leading blanks (April 1 is a Wednesday)
+      ---
+      duration_ms: 1.230485
+      type: 'test'
+      ...
+    1..4
+ok 4 - Checkout delivery-date helpers (literal expectations)
+  ---
+  duration_ms: 3.997388
+  type: 'suite'
+  ...
+# Subtest: Saved delivery date round-trips to the same local day
+    # Subtest: in America/Los_Angeles a picked day keeps its key and its weekday label
+    ok 1 - in America/Los_Angeles a picked day keeps its key and its weekday label
+      ---
+      duration_ms: 0.930864
+      type: 'test'
+      ...
+    # Subtest: in UTC a picked day keeps its key and its weekday label
+    ok 2 - in UTC a picked day keeps its key and its weekday label
+      ---
+      duration_ms: 0.595563
+      type: 'test'
+      ...
+    # Subtest: in Asia/Kolkata a picked day keeps its key and its weekday label
+    ok 3 - in Asia/Kolkata a picked day keeps its key and its weekday label
+      ---
+      duration_ms: 0.730107
+      type: 'test'
+      ...
+    # Subtest: in Pacific/Kiritimati a picked day keeps its key and its weekday label
+    ok 4 - in Pacific/Kiritimati a picked day keeps its key and its weekday label
+      ---
+      duration_ms: 0.704134
+      type: 'test'
+      ...
+    1..4
+ok 5 - Saved delivery date round-trips to the same local day
+  ---
+  duration_ms: 3.359316
+  type: 'suite'
+  ...
+# Subtest: Checkout required City field
+    # Subtest: an empty City shows the inline message and does not continue to payment
+    ok 1 - an empty City shows the inline message and does not continue to payment
+      ---
+      duration_ms: 71.019574
+      type: 'test'
+      ...
+    # Subtest: a whitespace-only City is rejected the same way
+    ok 2 - a whitespace-only City is rejected the same way
+      ---
+      duration_ms: 45.800548
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: a filled City continues to payment
+    ok 3 - a filled City continues to payment
+      ---
+      duration_ms: 40.447889
+      type: 'test'
+      ...
+    1..3
+ok 6 - Checkout required City field
+  ---
+  duration_ms: 157.692138
+  type: 'suite'
+  ...
+# Subtest: Register submit wiring
+    # Subtest: shows the inline email error and stays on /register for "a@b"
+    ok 1 - shows the inline email error and stays on /register for "a@b"
+      ---
+      duration_ms: 85.075461
+      type: 'test'
+      ...
+    # Subtest: rejects "@@" the same way
+    ok 2 - rejects "@@" the same way
+      ---
+      duration_ms: 39.227263
+      type: 'test'
+      ...
+    # Subtest: regression: "name@" is rejected with the inline error and no navigation
+    ok 3 - regression: "name@" is rejected with the inline error and no navigation
+      ---
+      duration_ms: 39.050368
+      type: 'test'
+      ...
+    # Subtest: regression: "@example.com" is rejected with the inline error and no navigation
+    ok 4 - regression: "@example.com" is rejected with the inline error and no navigation
+      ---
+      duration_ms: 35.548865
+      type: 'test'
+      ...
+    # Subtest: regression: "a@@b.com" is rejected with the inline error and no navigation
+    ok 5 - regression: "a@@b.com" is rejected with the inline error and no navigation
+      ---
+      duration_ms: 39.999716
+      type: 'test'
+      ...
+# TypeError: FormData constructor: Argument 1 could not be converted to: undefined.
+#     at webidl.errors.exception (node:internal/deps/undici/undici:3833:14)
+#     at webidl.errors.conversionFailed (node:internal/deps/undici/undici:3838:28)
+#     at new FormData (node:internal/deps/undici/undici:5265:31)
+#     at listener (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20762:36)
+#     at executeDispatch (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20804:9)
+#     at processDispatchQueue (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:20861:19)
+#     at /app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21423:9
+#     at batchedUpdates$1 (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:3437:40)
+#     at dispatchEventForPluginEventSystem (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:21008:7)
+#     at dispatchEvent (/app/projects/ba4a6a44-79e8-44b3-b933-6d49e41a4288/node_modules/react-dom/cjs/react-dom-client.development.js:26142:11)
+    # Subtest: a valid email (plus sign and subdomain) submits and navigates to Home
+    ok 6 - a valid email (plus sign and subdomain) submits and navigates to Home
+      ---
+      duration_ms: 70.247423
+      type: 'test'
+      ...
+    1..6
+ok 7 - Register submit wiring
+  ---
+  duration_ms: 310.557884
+  type: 'suite'
+  ...
+# Subtest: Password visibility toggles
+    # Subtest: the Password eye button toggles only the password field
+    ok 1 - the Password eye button toggles only the password field
+      ---
+      duration_ms: 12.451737
+      type: 'test'
+      ...
+    1..1
+ok 8 - Password visibility toggles
+  ---
+  duration_ms: 12.900653
+  type: 'suite'
+  ...
+# Subtest: parseLocalDateKey (saved delivery date to Date)
+    # Subtest: parses a key to the same local calendar day in every timezone
+    ok 1 - parses a key to the same local calendar day in every timezone
+      ---
+      duration_ms: 0.858775
+      type: 'test'
+      ...
+    # Subtest: returns null for a missing or malformed key
+    ok 2 - returns null for a missing or malformed key
+      ---
+      duration_ms: 0.146911
+      type: 'test'
+      ...
+    1..2
+ok 9 - parseLocalDateKey (saved delivery date to Date)
+  ---
+  duration_ms: 1.677645
+  type: 'suite'
+  ...
+# Subtest: toLocalDateKey (saved delivery date)
+    # Subtest: returns the clicked local day, not the UTC day
+    ok 1 - returns the clicked local day, not the UTC day
+      ---
+      duration_ms: 0.109675
+      type: 'test'
+      ...
+    # Subtest: zero-pads month and day
+    ok 2 - zero-pads month and day
+      ---
+      duration_ms: 0.083698
+      type: 'test'
+      ...
+    1..2
+ok 10 - toLocalDateKey (saved delivery date)
+  ---
+  duration_ms: 0.367541
+  type: 'suite'
+  ...
+# Subtest: delivery date boundaries (no one-day shift)
+    # Subtest: the last day of a 31-day month keys as that same day
+    ok 1 - the last day of a 31-day month keys as that same day
+      ---
+      duration_ms: 0.103818
+      type: 'test'
+      ...
+    # Subtest: the last cell of the grid keys to the last day of the month
+    ok 2 - the last cell of the grid keys to the last day of the month
+      ---
+      duration_ms: 0.198626
+      type: 'test'
+      ...
+    # Subtest: each grid cell keys to its own day number, across a leap February
+    ok 3 - each grid cell keys to its own day number, across a leap February
+      ---
+      duration_ms: 0.298841
+      type: 'test'
+      ...
+    # Subtest: the first day of the next year rolls over correctly
+    ok 4 - the first day of the next year rolls over correctly
+      ---
+      duration_ms: 0.096047
+      type: 'test'
+      ...
+    1..4
+ok 11 - delivery date boundaries (no one-day shift)
+  ---
+  duration_ms: 0.910482
+  type: 'suite'
+  ...
+# Subtest: order date stamp (regression: UTC shift before 05:30 IST)
+    # Subtest: an order placed just after local midnight keeps that local day
+    ok 1 - an order placed just after local midnight keeps that local day
+      ---
+      duration_ms: 1.161864
+      type: 'test'
+      ...
+    1..1
+ok 12 - order date stamp (regression: UTC shift before 05:30 IST)
+  ---
+  duration_ms: 1.320999
+  type: 'suite'
+  ...
+# Subtest: saved delivery date round-trip (west of UTC)
+    # Subtest: a saved YYYY-MM-DD key renders the same local day it was clicked on
+    ok 1 - a saved YYYY-MM-DD key renders the same local day it was clicked on
+      ---
+      duration_ms: 0.216524
+      type: 'test'
+      ...
+    1..1
+ok 13 - saved delivery date round-trip (west of UTC)
+  ---
+  duration_ms: 0.281666
+  type: 'suite'
+  ...
+# Subtest: saved delivery date round-trip at a month boundary
+    # Subtest: a date picked on 31 Jan keys and reparses to 31 Jan, not 30 Jan or 1 Feb
+    ok 1 - a date picked on 31 Jan keys and reparses to 31 Jan, not 30 Jan or 1 Feb
+      ---
+      duration_ms: 0.112328
+      type: 'test'
+      ...
+    1..1
+ok 14 - saved delivery date round-trip at a month boundary
+  ---
+  duration_ms: 0.167434
+  type: 'suite'
+  ...
+# Subtest: saved key weekday matches the picked day in any timezone
+    # Subtest: key 2026-06-04 renders the same weekday as its calendar day
+    ok 1 - key 2026-06-04 renders the same weekday as its calendar day
+      ---
+      duration_ms: 0.138184
+      type: 'test'
+      ...
+    # Subtest: key 2026-01-31 renders the same weekday as its calendar day
+    ok 2 - key 2026-01-31 renders the same weekday as its calendar day
+      ---
+      duration_ms: 0.045132
+      type: 'test'
+      ...
+    # Subtest: key 2026-03-01 renders the same weekday as its calendar day
+    ok 3 - key 2026-03-01 renders the same weekday as its calendar day
+      ---
+      duration_ms: 0.036824
+      type: 'test'
+      ...
+    # Subtest: key 2024-02-29 renders the same weekday as its calendar day
+    ok 4 - key 2024-02-29 renders the same weekday as its calendar day
+      ---
+      duration_ms: 0.036423
+      type: 'test'
+      ...
+    # Subtest: key 2026-12-31 renders the same weekday as its calendar day
+    ok 5 - key 2026-12-31 renders the same weekday as its calendar day
+      ---
+      duration_ms: 0.034447
+      type: 'test'
+      ...
+    1..5
+ok 15 - saved key weekday matches the picked day in any timezone
+  ---
+  duration_ms: 0.375658
+  type: 'suite'
+  ...
+# Subtest: buildMonthGrid (delivery calendar, Sun-first)
+    # Subtest: a month starting on Sunday has no leading blanks
+    ok 1 - a month starting on Sunday has no leading blanks
+      ---
+      duration_ms: 0.124941
+      type: 'test'
+      ...
+    # Subtest: a month starting on Monday has one leading blank under Sun
+    ok 2 - a month starting on Monday has one leading blank under Sun
+      ---
+      duration_ms: 0.053647
+      type: 'test'
+      ...
+    # Subtest: a month starting on Saturday has six leading blanks
+    ok 3 - a month starting on Saturday has six leading blanks
+      ---
+      duration_ms: 0.056394
+      type: 'test'
+      ...
+    # Subtest: day count matches the calendar, including leap February
+    ok 4 - day count matches the calendar, including leap February
+      ---
+      duration_ms: 0.062832
+      type: 'test'
+      ...
+    # Subtest: the 1st of the month is always in the column of its weekday
+    ok 5 - the 1st of the month is always in the column of its weekday
+      ---
+      duration_ms: 0.0492
+      type: 'test'
+      ...
+    1..5
+ok 16 - buildMonthGrid (delivery calendar, Sun-first)
+  ---
+  duration_ms: 0.425468
+  type: 'suite'
+  ...
+# Subtest: isCardNumberKeyAllowed
+    # Subtest: lets digits through
+    ok 1 - lets digits through
+      ---
+      duration_ms: 0.901182
+      type: 'test'
+      ...
+    # Subtest: blocks letters and other printable characters
+    ok 2 - blocks letters and other printable characters
+      ---
+      duration_ms: 0.157838
+      type: 'test'
+      ...
+    # Subtest: keeps editing and navigation keys working
+    ok 3 - keeps editing and navigation keys working
+      ---
+      duration_ms: 0.123465
+      type: 'test'
+      ...
+    # Subtest: lets shortcuts such as Ctrl+V and Cmd+A through
+    ok 4 - lets shortcuts such as Ctrl+V and Cmd+A through
+      ---
+      duration_ms: 0.18936
+      type: 'test'
+      ...
+    1..4
+ok 17 - isCardNumberKeyAllowed
+  ---
+  duration_ms: 2.346822
+  type: 'suite'
+  ...
+# Subtest: formatCardNumber
+    # Subtest: strips letters and groups digits in fours
+    ok 1 - strips letters and groups digits in fours
+      ---
+      duration_ms: 0.238224
+      type: 'test'
+      ...
+    # Subtest: returns an empty string for letters only
+    ok 2 - returns an empty string for letters only
+      ---
+      duration_ms: 0.10867
+      type: 'test'
+      ...
+    # Subtest: caps the value at 16 digits
+    ok 3 - caps the value at 16 digits
+      ---
+      duration_ms: 0.139618
+      type: 'test'
+      ...
+    1..3
+ok 18 - formatCardNumber
+  ---
+  duration_ms: 0.829692
+  type: 'suite'
+  ...
+# Subtest: isCardNumberKeyAllowed (Card Number keydown guard)
+    # Subtest: allows digit keys
+    ok 1 - allows digit keys
+      ---
+      duration_ms: 0.702756
+      type: 'test'
+      ...
+    # Subtest: blocks letters and symbols typed into the field
+    ok 2 - blocks letters and symbols typed into the field
+      ---
+      duration_ms: 0.128152
+      type: 'test'
+      ...
+    # Subtest: allows navigation and editing keys
+    ok 3 - allows navigation and editing keys
+      ---
+      duration_ms: 0.087392
+      type: 'test'
+      ...
+    # Subtest: allows shortcuts such as Ctrl+V and Cmd+A even for letter keys
+    ok 4 - allows shortcuts such as Ctrl+V and Cmd+A even for letter keys
+      ---
+      duration_ms: 0.146104
+      type: 'test'
+      ...
+    1..4
+ok 19 - isCardNumberKeyAllowed (Card Number keydown guard)
+  ---
+  duration_ms: 1.835293
+  type: 'suite'
+  ...
+# Subtest: isValidEmail (used by the Register form)
+    # Subtest: rejects the ticket inputs "a@b" and "@@"
+    ok 1 - rejects the ticket inputs "a@b" and "@@"
+      ---
+      duration_ms: 0.333701
+      type: 'test'
+      ...
+    # Subtest: rejects text containing "@" without a real domain
+    ok 2 - rejects text containing "@" without a real domain
+      ---
+      duration_ms: 0.101667
+      type: 'test'
+      ...
+    1..2
+ok 20 - isValidEmail (used by the Register form)
+  ---
+  duration_ms: 0.606331
+  type: 'suite'
+  ...
+# Subtest: formatCardNumber (Card Number field)
+    # Subtest: rejects letters and keeps only digits
+    ok 1 - rejects letters and keeps only digits
+      ---
+      duration_ms: 0.316664
+      type: 'test'
+      ...
+    # Subtest: groups digits in fours
+    ok 2 - groups digits in fours
+      ---
+      duration_ms: 0.091403
+      type: 'test'
+      ...
+    # Subtest: caps the value at 16 digits
+    ok 3 - caps the value at 16 digits
+      ---
+      duration_ms: 0.098947
+      type: 'test'
+      ...
+    # Subtest: a partial number stays short of 16 digits so submit rejects it
+    ok 4 - a partial number stays short of 16 digits so submit rejects it
+      ---
+      duration_ms: 0.249013
+      type: 'test'
+      ...
+    # Subtest: a full 16-digit number passes the submit rule
+    ok 5 - a full 16-digit number passes the submit rule
+      ---
+      duration_ms: 0.107036
+      type: 'test'
+      ...
+    1..5
+ok 21 - formatCardNumber (Card Number field)
+  ---
+  duration_ms: 1.130013
+  type: 'suite'
+  ...
+# Subtest: buildInvoiceText
+    # Subtest: includes the order id, item line and total
+    ok 1 - includes the order id, item line and total
+      ---
+      duration_ms: 5.388255
+      type: 'test'
+      ...
+    # Subtest: does not include data from other orders
+    ok 2 - does not include data from other orders
+      ---
+      duration_ms: 0.367667
+      type: 'test'
+      ...
+    # Subtest: lists every item line of a multi-item order with line totals
+    ok 3 - lists every item line of a multi-item order with line totals
+      ---
+      duration_ms: 0.359224
+      type: 'test'
+      ...
+    # Subtest: still renders the header and total for an order with no items
+    ok 4 - still renders the header and total for an order with no items
+      ---
+      duration_ms: 0.219646
+      type: 'test'
+      ...
+    # Subtest: formats large totals with Indian digit grouping
+    ok 5 - formats large totals with Indian digit grouping
+      ---
+      duration_ms: 0.18833
+      type: 'test'
+      ...
+    # Subtest: rounds fractional prices to whole rupees
+    ok 6 - rounds fractional prices to whole rupees
+      ---
+      duration_ms: 0.263678
+      type: 'test'
+      ...
+    1..6
+ok 22 - buildInvoiceText
+  ---
+  duration_ms: 7.788402
+  type: 'suite'
+  ...
+# Subtest: validateAddress
+    # Subtest: returns no errors for a complete address
+    ok 1 - returns no errors for a complete address
+      ---
+      duration_ms: 1.068793
+      type: 'test'
+      ...
+    # Subtest: rejects an empty City with the required message
+    ok 2 - rejects an empty City with the required message
+      ---
+      duration_ms: 0.185678
+      type: 'test'
+      ...
+    # Subtest: rejects a City that is only whitespace
+    ok 3 - rejects a City that is only whitespace
+      ---
+      duration_ms: 0.140757
+      type: 'test'
+      ...
+    # Subtest: reports only the City when it is the single missing field
+    ok 4 - reports only the City when it is the single missing field
+      ---
+      duration_ms: 0.224228
+      type: 'test'
+      ...
+    # Subtest: rejects a missing state and a short phone number
+    ok 5 - rejects a missing state and a short phone number
+      ---
+      duration_ms: 0.092939
+      type: 'test'
+      ...
+    1..5
+ok 23 - validateAddress
+  ---
+  duration_ms: 2.550257
+  type: 'suite'
+  ...
+# Subtest: validateRegistration (Register submit gate)
+    # Subtest: a complete valid form produces no errors
+    ok 1 - a complete valid form produces no errors
+      ---
+      duration_ms: 1.278351
+      type: 'test'
+      ...
+    # Subtest: ticket input "a@b" blocks submit with the email message
+    ok 2 - ticket input "a@b" blocks submit with the email message
+      ---
+      duration_ms: 0.236901
+      type: 'test'
+      ...
+    # Subtest: ticket input "@@" blocks submit with the email message
+    ok 3 - ticket input "@@" blocks submit with the email message
+      ---
+      duration_ms: 0.141276
+      type: 'test'
+      ...
+    # Subtest: multi-part domains such as name@sub.example.co.in still pass
+    ok 4 - multi-part domains such as name@sub.example.co.in still pass
+      ---
+      duration_ms: 0.089163
+      type: 'test'
+      ...
+    # Subtest: unticked terms block submit
+    ok 5 - unticked terms block submit
+      ---
+      duration_ms: 0.075225
+      type: 'test'
+      ...
+    1..5
+ok 24 - validateRegistration (Register submit gate)
+  ---
+  duration_ms: 2.675799
+  type: 'suite'
+  ...
+1..24
+# tests 82
+# suites 24
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7992.966487
