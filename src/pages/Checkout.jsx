@@ -99,9 +99,7 @@ function DatePicker({ value, onChange }) {
               );
             })}
           </div>
-          {value && (
-            <button type="button" className="btn btn--link datepicker__clear" onClick={() => onChange(null)}>Clear date</button>
-          )}
+          <button type="button" className="btn btn--link datepicker__clear" onClick={() => onChange(null)} disabled={!value}>Clear date</button>
         </div>
       )}
     </div>
@@ -160,8 +158,16 @@ export default function Checkout() {
   const field = (key, label, props = {}, required = true) => (
     <div className={`field ${errors[key] ? 'field--invalid' : ''} ${props.wide ? 'span-2' : ''}`}>
       <label htmlFor={`co-${key}`}>{label}{required && <span className="req">*</span>}</label>
-      <input id={`co-${key}`} className="input" value={form[key]} onChange={set(key)} {...props.input} />
-      {errors[key] && <p className="field__error"><Icon name="alert" size={14} /> {errors[key]}</p>}
+      <input
+        id={`co-${key}`}
+        className="input"
+        value={form[key]}
+        onChange={set(key)}
+        aria-invalid={errors[key] ? 'true' : undefined}
+        aria-describedby={errors[key] ? `co-${key}-error` : undefined}
+        {...props.input}
+      />
+      {errors[key] && <p id={`co-${key}-error`} className="field__error"><Icon name="alert" size={14} /> {errors[key]}</p>}
     </div>
   );
 
@@ -205,13 +211,13 @@ export default function Checkout() {
                 {field('line2', 'Area and landmark', { wide: true, input: { autoComplete: 'address-line2', placeholder: 'Optional, e.g. near City Mall' } }, false)}
                 <div className={`field ${errors.state ? 'field--invalid' : ''}`}>
                   <label htmlFor="co-state">State<span className="req">*</span></label>
-                  <select id="co-state" className="input" value={form.state} onChange={set('state')}>
+                  <select id="co-state" className="input" value={form.state} onChange={set('state')} aria-invalid={errors.state ? 'true' : undefined} aria-describedby={errors.state ? 'co-state-error' : undefined}>
                     <option value="">Select state</option>
                     {STATES.map((s) => (
                       <option key={s}>{s}</option>
                     ))}
                   </select>
-                  {errors.state && <p className="field__error"><Icon name="alert" size={14} /> {errors.state}</p>}
+                  {errors.state && <p id="co-state-error" className="field__error"><Icon name="alert" size={14} /> {errors.state}</p>}
                 </div>
                 <div className="field">
                   <span className="field-label">Address type</span>

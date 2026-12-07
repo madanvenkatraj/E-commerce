@@ -86,7 +86,7 @@
 .card-section .pay-form__title,
 .card-section label,
 .card-section .input {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-body);
 }
 
 .cc-preview {
@@ -334,7 +334,21 @@
 
 @media (max-width: 767px) {
   .pay-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Let the expiry and CVV fields share one row within a phone's width
+     instead of forcing each to a 200px minimum (which clipped the CVV). */
+  .pay-form,
+  .pay-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pay-row .field {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .pay-methods {

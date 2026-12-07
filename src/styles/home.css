@@ -47,8 +47,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: -22px;
+  margin-top: 32px;
   position: relative;
+  z-index: 1;
 }
 
 .hero__ctas .btn {

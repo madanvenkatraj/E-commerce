@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { getProduct } from '../data/products';
 import { demoUser, seedAddresses, seedCart, seedOrders, seedWishlist } from '../data/seed';
+import { toLocalDateKey } from '../utils/calendarGrid';
 
 const StoreContext = createContext(null);
 const STORAGE_KEY = 'shopease-state-v1';
@@ -104,10 +105,12 @@ export function StoreProvider({ children }) {
     const addr = state.checkout?.address;
     const order = {
       id,
-      date: new Date().toISOString().slice(0, 10),
-      status: payment === 'Cash on Delivery' ? 'Processing' : 'Processing',
+      date: toLocalDateKey(new Date()),
+      status: 'Processing',
       payment,
       total: totals.total + (state.checkout?.deliveryFee || 0),
+      deliverySpeed: state.checkout?.speedId || null,
+      deliveryDate: state.checkout?.date || null,
       items: cartLines.map((l) => ({ id: l.id, name: l.product.name, price: l.product.price, qty: l.qty, image: l.product.thumb })),
       address: addr ? `${addr.city} ${addr.pincode}` : 'Home, Bengaluru 560087',
     };

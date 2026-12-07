@@ -25,6 +25,18 @@ export const placeholderImage = (label = 'ShopEase', bg = '#DCEBEA') => {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
+// Keys the Card Number field must let through: control and navigation keys.
+const CARD_CONTROL_KEYS = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+
+// Decides whether a keydown in the Card Number field may reach the input.
+// Digits and control/navigation keys pass; any other printable key is blocked.
+export const isCardNumberKeyAllowed = (key, { ctrlKey = false, metaKey = false, altKey = false } = {}) =>
+  ctrlKey || metaKey || altKey || CARD_CONTROL_KEYS.includes(key) || /^\d$/.test(key);
+
+// Keeps only digits, groups them in fours and caps at 16 digits.
+export const formatCardNumber = (value) =>
+  String(value).replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+
 export const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
 export const isValidPhone = (v) => /^[6-9]\d{9}$/.test(v.trim());
 export const isValidPincode = (v) => /^[1-9]\d{5}$/.test(v.trim());

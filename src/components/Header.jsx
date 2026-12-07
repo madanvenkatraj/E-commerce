@@ -114,7 +114,13 @@ export default function Header() {
       </div>
       <header className="site-header">
         <div className="container header-main">
-          <button type="button" className="hamburger" onClick={() => setMenuOpen((o) => !o)}>
+          <button
+            type="button"
+            className="hamburger"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
             <Icon name={menuOpen ? 'close' : 'menu'} size={24} />
           </button>
           <Logo />
@@ -138,11 +144,19 @@ export default function Header() {
           </form>
           <div className="header-actions">
             <AccountMenu />
-            <Link to="/wishlist" className="icon-link">
+            <Link
+              to="/wishlist"
+              className="icon-link"
+              aria-label={wishlist.length > 0 ? `Wishlist, ${wishlist.length} ${wishlist.length === 1 ? 'item' : 'items'}` : 'Wishlist'}
+            >
               <Icon name="heart" size={22} />
               {wishlist.length > 0 && <span className="count">{wishlist.length}</span>}
             </Link>
-            <Link to="/cart" className="icon-link icon-link--cart">
+            <Link
+              to="/cart"
+              className="icon-link icon-link--cart"
+              aria-label={totals.count !== 0 ? `Cart, ${totals.count} ${totals.count === 1 ? 'item' : 'items'}` : 'Cart'}
+            >
               <Icon name="cart" size={22} />
               {totals.count !== 0 && <span className="count count--cart">{totals.count}</span>}
             </Link>

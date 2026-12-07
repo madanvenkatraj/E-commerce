@@ -8,6 +8,15 @@ export function toLocalDateKey(date) {
   return `${y}-${m}-${d}`;
 }
 
+// Parses a saved YYYY-MM-DD key back into a local-midnight Date. Constructing
+// from parts (not `new Date('YYYY-MM-DD')`, which is UTC) keeps the same day
+// in every timezone.
+export function parseLocalDateKey(key) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
 // Builds the cells of a Sun-first month grid for the delivery-date picker.
 // Leading nulls pad the first week up to the weekday of the 1st (0 = Sunday),
 // followed by the day numbers 1..daysInMonth. Uses local-time Date

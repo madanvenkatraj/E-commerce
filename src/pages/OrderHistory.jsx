@@ -6,6 +6,7 @@ import Icon from '../components/Icon';
 import SmartImage from '../components/SmartImage';
 import { useStore } from '../context/StoreContext';
 import { formatDate, formatPrice } from '../utils/format';
+import { downloadInvoice } from '../utils/invoice';
 import '../styles/orders.css';
 
 const FILTERS = ['All', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Returned'];
@@ -102,7 +103,7 @@ export default function OrderHistory() {
                 </dl>
                 <div className="oh-card__id">
                   <span>Order {o.id}</span>
-                  <button type="button" className="btn btn--link">
+                  <button type="button" className="btn btn--link" onClick={() => downloadInvoice(o)}>
                     <Icon name="download" size={15} /> Download invoice
                   </button>
                 </div>

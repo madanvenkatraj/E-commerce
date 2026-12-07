@@ -4,7 +4,8 @@ import Breadcrumb from '../components/Breadcrumb';
 import EmptyState from '../components/EmptyState';
 import Icon from '../components/Icon';
 import { useStore } from '../context/StoreContext';
-import { deliveryLabel, formatPrice } from '../utils/format';
+import { deliveryLabel, formatPrice, formatDate, formatCardNumber, isCardNumberKeyAllowed } from '../utils/format';
+import { parseLocalDateKey } from '../utils/calendarGrid';
 import { CheckoutSteps } from './Checkout';
 import '../styles/checkout.css';
 import '../styles/payment.css';
@@ -16,8 +17,6 @@ const methods = [
   { id: 'cod', label: 'Cash on delivery', icon: 'cash', note: 'Pay with cash or UPI at your door' },
 ];
 const banks = ['HDFC Bank', 'ICICI Bank', 'State Bank of India', 'Axis Bank', 'Kotak Mahindra Bank'];
-
-const formatCardNumber = (v) => v.replace(/\s/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
 
 function QrCode() {
   const cells = Array.from({ length: 21 * 21 }, (_, i) => {
@@ -37,6 +36,14 @@ function QrCode() {
       {cells.map((on, i) => (on ? <rect key={i} x={i % 21} y={Math.floor(i / 21)} width="1" height="1" fill="#14213d" /> : null))}
     </svg>
   );
+}
+
+// The date the customer picked wins; the speed-based estimate is only a
+// fallback for orders placed without a preferred date.
+function arrivalText(order, checkout) {
+  const picked = parseLocalDateKey(order?.deliveryDate || checkout?.date);
+  if (picked) return picked.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+  return deliveryLabel(checkout?.speed === 'express' ? 2 : 4);
 }
 
 export default function Payment() {
@@ -64,7 +71,7 @@ export default function Payment() {
             <div><dt>Order ID</dt><dd>{placed.id}</dd></div>
             <div><dt>Amount</dt><dd>{formatPrice(placed.total)}</dd></div>
             <div><dt>Paid with</dt><dd>{placed.payment}</dd></div>
-            <div><dt>Arriving by</dt><dd>{deliveryLabel(checkout?.speed === 'express' ? 2 : 4)}</dd></div>
+            <div><dt>Arriving by</dt><dd>{arrivalText(placed, checkout)}</dd></div>
           </dl>
           <div className="success__actions">
             <Link to="/orders" className="btn btn--primary">View my orders</Link>
@@ -86,7 +93,7 @@ export default function Payment() {
   const validate = () => {
     const e = {};
     if (method === 'card') {
-      if (card.number.replace(/\s/g, '').length !== 16) e.number = 'Enter the 16-digit card number';
+      if (!/^\d{16}$/.test(card.number.replace(/\s/g, ''))) e.number = 'Enter the 16-digit card number';
       if (!card.name.trim()) e.name = 'Enter the name printed on the card';
       const m = card.expiry.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
       if (!m) e.expiry = 'Use MM/YY format';
@@ -161,7 +168,40 @@ export default function Payment() {
                 <h2 className="pay-form__title">Card details</h2>
                 <div className={`field ${errors.number ? 'field--invalid' : ''}`}>
                   <label htmlFor="cc-num">Card number</label>
-                  <input id="cc-num" className="input" inputMode="numeric" autoComplete="cc-number" placeholder="1234 5678 9012 3456" value={card.number} onChange={(e) => setCard((c) => ({ ...c, number: formatCardNumber(e.target.value) }))} />
+                  <input
+                    id="cc-num"
+                    className="input"
+                    inputMode="numeric"
+                    autoComplete="cc-number"
+                    placeholder="1234 5678 9012 3456"
+                    value={card.number}
+                    onKeyDown={(e) => {
+                      if (isCardNumberKeyAllowed(e.key, e)) return;
+                      e.preventDefault();
+                      setErrors((prev) => ({ ...prev, number: 'Card number can only contain digits' }));
+                    }}
+                    onPaste={(e) => {
+                      // Pasted text bypasses keydown. Intercept it here: insert only the digits,
+                      // so non-digit characters never reach the input or onChange.
+                      const pasted = e.clipboardData?.getData('text') ?? '';
+                      if (!/[^\d\s]/.test(pasted)) return;
+                      e.preventDefault();
+                      const merged = formatCardNumber(`${card.number}${pasted}`);
+                      setCard((c) => ({ ...c, number: merged }));
+                      setErrors((prev) => ({ ...prev, number: 'Card number can only contain digits' }));
+                    }}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      const next = formatCardNumber(raw);
+                      setCard((c) => ({ ...c, number: next }));
+                      // Any non-digit that still reaches onChange (drag and drop, IME) is flagged too.
+                      if (/[^\d\s]/.test(raw)) {
+                        setErrors((prev) => ({ ...prev, number: 'Card number can only contain digits' }));
+                      } else {
+                        setErrors((prev) => { const { number, ...rest } = prev; return rest; });
+                      }
+                    }}
+                  />
                   {err('number')}
                 </div>
                 <div className={`field ${errors.name ? 'field--invalid' : ''}`}>

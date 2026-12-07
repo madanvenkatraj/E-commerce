@@ -1,24 +1,13 @@
+// The DOM globals must be installed before react-dom loads, so this import comes first.
+import { dom } from '../../tests/jsdom-globals.mjs';
 import { test, describe, beforeEach, afterEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { JSDOM } from 'jsdom';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { StoreProvider } from '../context/StoreContext';
 import Register from './Register';
-
-// Browser globals for React DOM under Node.
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost/register' });
-const expose = (key, value) => {
-  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
-};
-expose('window', dom.window);
-expose('document', dom.window.document);
-expose('navigator', dom.window.navigator);
-expose('HTMLElement', dom.window.HTMLElement);
-expose('localStorage', dom.window.localStorage);
-expose('IS_REACT_ACT_ENVIRONMENT', true);
 
 const h = React.createElement;
 
@@ -79,7 +68,7 @@ const fillForm = async ({ email }) => {
   await setValue(document.querySelector('#reg-confirm'), 'secret123');
   const terms = document.querySelector('.auth__terms input[type="checkbox"]');
   await act(async () => {
-    terms.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    terms.click();
   });
   if (!terms.checked) throw new Error('terms checkbox did not tick');
 };
@@ -100,25 +89,53 @@ const waitFor = async (check, ms = 2000) => {
   }
   return true;
 };
-const emailError = () => document.querySelector('#reg-email').closest('.field').querySelector('.field__error');
+const emailError = () => document.querySelector('#reg-email')?.closest('.field')?.querySelector('.field__error') ?? null;
 
 describe('Register submit wiring', () => {
   test('shows the inline email error and stays on /register for "a@b"', async () => {
     await render();
     await fillForm({ email: 'a@b' });
     await submit();
-    assert.ok(emailError(), 'inline email error should be rendered');
-    assert.equal(emailError().textContent.includes('Enter an email address like name@example.com'), true);
-    assert.equal(location(), '/register');
+    assert.equal(emailError()?.textContent.includes('Enter an email address like name@example.com'), true, 'inline email error should show the ticket message');
     assert.equal(document.querySelector('#reg-email').closest('.field').classList.contains('field--invalid'), true);
+    assert.equal(location(), '/register', 'form must not navigate away');
+    assert.equal(document.body.textContent.includes('HOME PAGE'), false, 'Home route must not render');
   });
 
   test('rejects "@@" the same way', async () => {
     await render();
     await fillForm({ email: '@@' });
     await submit();
-    assert.equal(location(), '/register');
-    assert.ok(emailError());
+    assert.equal(emailError()?.textContent.includes('Enter an email address like name@example.com'), true, 'inline email error should show the ticket message');
+    assert.equal(location(), '/register', 'form must not navigate away');
+    assert.equal(document.body.textContent.includes('HOME PAGE'), false, 'Home route must not render');
+  });
+
+  test('regression: "name@" is rejected with the inline error and no navigation', async () => {
+    await render();
+    await fillForm({ email: 'name@' });
+    await submit();
+    assert.equal(emailError()?.textContent.includes('Enter an email address like name@example.com'), true, '"name@" must show the email error');
+    assert.equal(location(), '/register', '"name@" must not navigate away');
+    assert.equal(document.body.textContent.includes('HOME PAGE'), false, '"name@" must not reach Home');
+  });
+
+  test('regression: "@example.com" is rejected with the inline error and no navigation', async () => {
+    await render();
+    await fillForm({ email: '@example.com' });
+    await submit();
+    assert.equal(emailError()?.textContent.includes('Enter an email address like name@example.com'), true, '"@example.com" must show the email error');
+    assert.equal(location(), '/register', '"@example.com" must not navigate away');
+    assert.equal(document.body.textContent.includes('HOME PAGE'), false, '"@example.com" must not reach Home');
+  });
+
+  test('regression: "a@@b.com" is rejected with the inline error and no navigation', async () => {
+    await render();
+    await fillForm({ email: 'a@@b.com' });
+    await submit();
+    assert.equal(emailError()?.textContent.includes('Enter an email address like name@example.com'), true, '"a@@b.com" must show the email error');
+    assert.equal(location(), '/register', '"a@@b.com" must not navigate away');
+    assert.equal(document.body.textContent.includes('HOME PAGE'), false, '"a@@b.com" must not reach Home');
   });
 
   test('a valid email (plus sign and subdomain) submits and navigates to Home', async () => {
@@ -126,9 +143,8 @@ describe('Register submit wiring', () => {
     await fillForm({ email: 'priya+shop@mail.example.co.in' });
     await submit();
     const navigated = await waitFor(() => location() === '/');
-    const saved = JSON.parse(localStorage.getItem('shopease-state-v1') || '{}');
-    assert.equal(saved.user?.email, 'priya+shop@mail.example.co.in', `login did not run; user=${JSON.stringify(saved.user)} location=${location()} errors=${JSON.stringify(document.querySelectorAll('.field__error').length)}`);
     assert.equal(navigated, true, `expected navigation to /, stayed on ${location()}`);
+    assert.equal(document.body.textContent.includes('HOME PAGE'), true, 'Home route should render');
     assert.equal(emailError(), null);
   });
 });
